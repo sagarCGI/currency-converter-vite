@@ -26,20 +26,16 @@ export default function CurrencyDropdown({currencies, value, onChange, label}:Pr
     setQuery('');
   };
 
-  // Derive the flag URL dynamically from the current `value`.
   const selectedFlagUrl = (() => {
     if (!value) return '';
     const cc = value.slice(0,2).toLowerCase();
     return `https://flagcdn.com/w40/${cc}.png`;
   })();
 
-  // helper handlers used for both selected and list images
   const handleImgError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    // hide the broken image
     (e.currentTarget as HTMLImageElement).style.display = 'none';
   };
   const handleImgLoad = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    // ensure it's visible if the image loads successfully (clears prior inline hide)
     (e.currentTarget as HTMLImageElement).style.display = '';
   };
 
@@ -47,7 +43,6 @@ export default function CurrencyDropdown({currencies, value, onChange, label}:Pr
     <div style={{flex:1}}>
       <div className="dropdown" onClick={()=>setOpen(o=>!o)} role="button" aria-haspopup="listbox" aria-expanded={open}>
         <img
-          // key ensures the <img> is remounted when `value` changes, so prior inline styles won't persist
           key={`selected-flag-${value}`}
           className="flag"
           src={selectedFlagUrl}
@@ -67,7 +62,6 @@ export default function CurrencyDropdown({currencies, value, onChange, label}:Pr
           {filtered.map(code=>(
             <div key={code} className="option" onClick={()=>handleSelect(code)}>
               <img
-                // key tied to code so each list image is an independent node
                 key={`list-flag-${code}`}
                 className="flag"
                 src={`https://flagcdn.com/w40/${code.slice(0,2).toLowerCase()}.png`}
